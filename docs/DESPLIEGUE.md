@@ -9,7 +9,7 @@ Los nombres de los menús pueden variar un poco; si algo no coincide, busca la o
 
 ## 1. Cloudflare Workers
 
-El repositorio ya trae `wrangler.jsonc`, que indica qué publicar (`webapp/dist`) y que las rutas como `/analysis/123` las resuelve la app.
+El repositorio ya trae `wrangler.jsonc`: compila la web (`webapp/`), publica `webapp/dist` y deja que la app resuelva rutas como `/analysis/123`. Por eso en Cloudflare no hace falta comando de compilación.
 
 1. Crea una cuenta en https://dash.cloudflare.com/sign-up (plan Free).
 2. En el panel: **Workers y Pages** → **Crear** → **Importar un repositorio** (Git) → autoriza GitHub y elige `irachess`.
@@ -18,7 +18,7 @@ El repositorio ya trae `wrangler.jsonc`, que indica qué publicar (`webapp/dist`
    | Campo | Valor |
    |-------|-------|
    | Rama de producción | `main` |
-   | Comando de compilación | `cd webapp && npm ci && npm run build` |
+   | Comando de compilación | vacío (*None*) |
    | Comando de despliegue | `npx wrangler deploy` |
    | Directorio raíz | `/` |
 
@@ -27,7 +27,7 @@ El repositorio ya trae `wrangler.jsonc`, que indica qué publicar (`webapp/dist`
 
 Cada vez que algo llegue a `main` se publica solo.
 
-**Si el registro dice «Output Directory: web» o «Read 12 files»**: falta el comando de compilación o la rama no tiene la carpeta `webapp/` (todavía no fusionada en `main`). Con la configuración de arriba debe decir «Read 2xx files from the assets directory …/webapp/dist».
+**Comprobar en el registro**: debe aparecer `[custom build] ✓ built in …` y «Read 2xx files from the assets directory …/webapp/dist». Si dice «Output Directory: web» o «Read 12 files», la rama compilada no tiene `wrangler.jsonc` ni `webapp/`.
 
 ### Comprobar que todo va bien
 
