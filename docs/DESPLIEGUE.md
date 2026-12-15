@@ -2,30 +2,32 @@
 
 Dos servicios con plan gratuito, sin tarjeta para lo que usa IraChess:
 
-- **Cloudflare Pages** sirve la web (obligatorio para tenerla en internet).
+- **Cloudflare Workers** (recursos estáticos) sirve la web (obligatorio para tenerla en internet).
 - **Supabase** guarda las cuentas y la sincronización (opcional: sin él todo funciona y los datos se quedan en cada navegador).
 
 Los nombres de los menús pueden variar un poco; si algo no coincide, busca la opción con el mismo nombre.
 
-## 1. Cloudflare Pages
+## 1. Cloudflare Workers
+
+El repositorio ya trae `wrangler.jsonc`, que indica qué publicar (`webapp/dist`) y que las rutas como `/analysis/123` las resuelve la app.
 
 1. Crea una cuenta en https://dash.cloudflare.com/sign-up (plan Free).
-2. En el panel: **Workers y Pages** → **Crear** → pestaña **Pages** → **Conectar a Git**.
-3. Autoriza GitHub y elige el repositorio `irachess`.
-4. Configuración de compilación:
+2. En el panel: **Workers y Pages** → **Crear** → **Importar un repositorio** (Git) → autoriza GitHub y elige `irachess`.
+3. Configuración de compilación (en un proyecto ya creado: **Configuración → Compilación**):
 
    | Campo | Valor |
    |-------|-------|
    | Rama de producción | `main` |
-   | Valor predefinido del framework | Ninguno |
-   | Comando de compilación | `npm ci && npm run build` |
-   | Directorio de salida | `dist` |
-   | Directorio raíz (en «Configuración avanzada») | `webapp` |
+   | Comando de compilación | `cd webapp && npm ci && npm run build` |
+   | Comando de despliegue | `npx wrangler deploy` |
+   | Directorio raíz | `/` |
 
-5. **Variables de entorno**: añade `NODE_VERSION` = `22`. Si ya tienes Supabase (paso 2), añade también `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`.
-6. **Guardar e implementar**. La primera compilación tarda unos minutos. Al terminar tendrás una dirección como `https://irachess.pages.dev`.
+4. **Variables de compilación**: `NODE_VERSION` = `22`. Si ya tienes Supabase (paso 2), también `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`. Se leen al compilar: si las cambias, vuelve a compilar (**Reintentar compilación**).
+5. Guarda y despliega. La primera compilación tarda unos minutos. La dirección será como `https://irachess.TU-CUENTA.workers.dev`.
 
-Cada vez que algo llegue a `main` se publica solo. Las demás ramas (por ejemplo la de trabajo) generan una **vista previa** con su propia dirección, útil para probar antes de fusionar.
+Cada vez que algo llegue a `main` se publica solo.
+
+**Si el registro dice «Output Directory: web» o «Read 12 files»**: falta el comando de compilación o la rama no tiene la carpeta `webapp/` (todavía no fusionada en `main`). Con la configuración de arriba debe decir «Read 2xx files from the assets directory …/webapp/dist».
 
 ### Comprobar que todo va bien
 
@@ -35,7 +37,7 @@ Cada vez que algo llegue a `main` se publica solo. Las demás ramas (por ejemplo
 ### Límites del plan gratuito que importan
 
 - 25 MiB por archivo: el motor completo (99 MB) ya se trocea en partes de 20 MB al compilar.
-- 20.000 archivos por sitio (IraChess usa unos 210) y 500 compilaciones al mes.
+- 20.000 archivos por sitio (IraChess usa unos 230) y un número limitado de minutos de compilación al mes, de sobra para este uso.
 - El tráfico de archivos estáticos no tiene límite.
 
 ## 2. Supabase (opcional: cuentas y sincronización)
@@ -50,9 +52,9 @@ Cada vez que algo llegue a `main` se publica solo. Las demás ramas (por ejemplo
    ```
 
    IraChess entra con ese código de 6 cifras; no hay contraseñas.
-5. **Authentication → URL Configuration → Site URL**: la dirección de Cloudflare Pages (`https://irachess.pages.dev`).
+5. **Authentication → URL Configuration → Site URL**: la dirección de tu web en Cloudflare (`https://irachess.TU-CUENTA.workers.dev`).
 6. **Project Settings → API Keys**: copia la **URL del proyecto** (`https://xxxx.supabase.co`) y la clave pública: la **publishable** (`sb_publishable_…`) o, en «Legacy API keys», la **anon**. **Nunca** uses la clave `service_role` / secret.
-7. En Cloudflare Pages → tu proyecto → **Configuración → Variables de entorno**: `VITE_SUPABASE_URL` = la URL y `VITE_SUPABASE_ANON_KEY` = la clave pública. Después, **Implementaciones → Reintentar implementación** para compilar con ellas.
+7. En Cloudflare → tu proyecto → **Configuración → Variables de compilación**: `VITE_SUPABASE_URL` = la URL y `VITE_SUPABASE_ANON_KEY` = la clave pública. Después, **Reintentar compilación** para compilar con ellas.
 
 La URL y la clave pública van dentro de la web y cualquiera puede verlas: es lo previsto. La protección la dan las reglas de acceso del paso 2.
 

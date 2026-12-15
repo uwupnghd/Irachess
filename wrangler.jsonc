@@ -1,0 +1,11 @@
+// Cloudflare Workers (recursos estáticos): sirve la app web compilada en webapp/dist.
+// Compilación en Cloudflare: comando `cd webapp && npm ci && npm run build`, despliegue `npx wrangler deploy`.
+{
+  "name": "irachess",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./webapp/dist",
+    // Rutas como /analysis/123 las resuelve la app en el navegador.
+    "not_found_handling": "single-page-application"
+  }
+}

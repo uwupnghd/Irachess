@@ -57,7 +57,7 @@ npm run preview
 
 ### Publicarla gratis
 
-Guía paso a paso con Cloudflare Pages y (opcional) Supabase: [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
+Guía paso a paso con Cloudflare (Workers, recursos estáticos) y (opcional) Supabase: [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
 
 ### Pruebas (web)
 

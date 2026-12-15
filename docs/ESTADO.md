@@ -29,7 +29,7 @@ La app nativa de Windows se sentía lenta (análisis, tirones, arranque, tablero
 
 1. **Web propia en TypeScript** (no Flutter web): Flutter web no compila `dartchess` a JavaScript y la web propia arranca y se mueve mucho más rápido.
 2. **Motor ligero por defecto** (7 MB, se descarga con la página) y **completo opcional** (99 MB, se guarda en el navegador). El completo exige aislamiento COOP/COEP (lo da `_headers`).
-3. **Cloudflare Pages** para publicar (gratis, sin límite de tráfico estático; ver [DESPLIEGUE.md](DESPLIEGUE.md)).
+3. **Cloudflare Workers con recursos estáticos** para publicar (`wrangler.jsonc`) (gratis, sin límite de tráfico estático; ver [DESPLIEGUE.md](DESPLIEGUE.md)).
 4. **Supabase por REST sin SDK**, igual que Android, con las mismas tablas. En la web la sesión (token de refresco) se guarda en el navegador para no pedir el código en cada visita.
 5. **Qué se sincroniza**: partidas, intentos de problemas y sesiones de Visión (lo que ya sincroniza Android). El repertorio, el repaso, los finales y los ajustes son por dispositivo.
 6. **Pantallas cargadas bajo demanda**: la primera carga solo trae Inicio; el resto se precachea para usarse sin conexión.
@@ -38,7 +38,7 @@ La app nativa de Windows se sentía lenta (análisis, tirones, arranque, tablero
 
 ## Pendiente / siguientes pasos
 
-- **Tú**: crear Cloudflare Pages y, si quieres cuentas, Supabase ([DESPLIEGUE.md](DESPLIEGUE.md)); probar la sincronización real entre la web y Android.
+- **Tú**: ajustar la compilación en Cloudflare y, si quieres cuentas, Supabase ([DESPLIEGUE.md](DESPLIEGUE.md)); probar la sincronización real entre la web y Android.
 - **Fase M**: temas, colores y animaciones nuevas en la app Android (y compilar un APK nuevo).
 - La app Flutter no se pudo compilar ni probar en este entorno durante la v2 (no tiene Flutter instalado); solo se quitaron carpetas de plataformas y la configuración de iconos de escritorio, sin tocar código Dart.
 - El explorador de aperturas de Lichess no se pudo probar desde aquí (red restringida); si falla, el repertorio usa el libro ECO local.
