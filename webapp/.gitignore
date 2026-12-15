@@ -1,0 +1,7 @@
+node_modules
+dist
+public/engine
+public/data
+public/packs
+test-results
+*.log

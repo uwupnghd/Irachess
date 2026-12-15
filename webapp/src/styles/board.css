@@ -1,0 +1,63 @@
+/* Tablero: casillas pintadas con CSS (sin imágenes) y colores del tema. */
+cg-board {
+  background-color: var(--sq-light);
+  background-image: repeating-conic-gradient(var(--sq-dark) 0 25%, var(--sq-light) 0 50%);
+  background-size: 25% 25%;
+  border-radius: 4px;
+}
+
+cg-board square.last-move { background-color: var(--hl-last); }
+cg-board square.selected { background-color: var(--hl-sel); }
+cg-board square.move-dest { background: radial-gradient(var(--hl-dest) 19%, transparent 20%); }
+cg-board square.move-dest:hover { background: var(--hl-dest); opacity: 0.6; }
+cg-board square.oc.move-dest { background: radial-gradient(transparent 0%, transparent 79%, var(--hl-dest) 80%); }
+cg-board square.check { background: radial-gradient(ellipse at center, rgba(229, 72, 77, 1) 0%, rgba(229, 72, 77, 0.6) 30%, rgba(229, 72, 77, 0) 70%); }
+cg-board square.premove-dest { background: radial-gradient(rgba(120, 120, 140, 0.5) 19%, transparent 20%); }
+cg-board square.current-premove { background-color: rgba(120, 120, 140, 0.4); }
+
+.cg-wrap coords { font-family: var(--font-ui); font-weight: 700; font-size: clamp(8px, 1.4cqw, 12px); opacity: 1; }
+.cg-wrap coords.ranks { left: 3px; top: 1px; flex-flow: column-reverse; height: 100%; width: 12px; }
+.cg-wrap coords.ranks.black { flex-flow: column; }
+.cg-wrap coords.files { bottom: 1px; left: 0; text-align: right; flex-flow: row; width: 100%; height: 14px; }
+.cg-wrap coords.files.black { flex-flow: row-reverse; }
+.cg-wrap coords coord { flex: 1 1 auto; padding-right: 3px; }
+.cg-wrap coords coord:nth-child(odd) { color: var(--sq-light); }
+.cg-wrap coords coord:nth-child(even) { color: var(--sq-dark); }
+.cg-wrap coords.ranks coord { transform: translateY(2px); }
+
+/* Insignia de clasificación sobre la casilla de destino. */
+.cls-glyph {
+  position: absolute;
+  width: 12.5%;
+  height: 12.5%;
+  pointer-events: none;
+  z-index: 10;
+}
+.cls-glyph > span {
+  position: absolute;
+  top: -10%;
+  right: -10%;
+  width: 46%;
+  height: 46%;
+  min-width: 18px;
+  min-height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 800 clamp(9px, 1.9cqw, 15px) / 1 var(--font-ui);
+  color: #fff;
+  background: var(--cls);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 0 2px rgba(255, 255, 255, 0.85);
+  animation: pop 360ms var(--ease-spring) both;
+}
+
+.piece-img { display: inline-block; background-size: cover; width: 1.4em; height: 1.4em; vertical-align: -0.35em; }
+
+.glyph-pop { transform-box: fill-box; transform-origin: center; animation: pop 360ms var(--ease-spring) both; }
+.cg-wrap .cg-custom-svgs svg { overflow: visible; }
+
+/* Casillas resaltadas por la app (pistas, aciertos, fallos, Visión). */
+cg-board square.hint { background: radial-gradient(circle, color-mix(in oklab, var(--accent-2) 70%, transparent) 0 34%, transparent 36%); animation: pulse 1.1s var(--ease-out) infinite alternate; }
+cg-board square.good { background-color: color-mix(in oklab, var(--ok) 55%, transparent); }
+cg-board square.bad { background-color: color-mix(in oklab, var(--bad) 55%, transparent); }
+@keyframes pulse { to { opacity: 0.45; } }
