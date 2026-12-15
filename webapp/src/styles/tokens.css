@@ -1,0 +1,190 @@
+/* Sistema de diseño de IraChess: tres temas propios.
+   Solo se animan transform y opacity (compositor). */
+
+:root {
+  --font-ui: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Sora Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-fast: 120ms;
+  --t-med: 220ms;
+  --t-slow: 420ms;
+
+  --sidebar-w: 248px;
+
+  /* Clasificaciones: el símbolo y el nombre acompañan siempre al color. */
+  --c-brilliant: #19c3d6;
+  --c-great: #5b8cff;
+  --c-book: #b08d6a;
+  --c-best: #2ebd6b;
+  --c-excellent: #5fc27e;
+  --c-good: #8fc79c;
+  --c-inaccuracy: #f2b705;
+  --c-miss: #e86a92;
+  --c-mistake: #f28a2e;
+  --c-blunder: #e5484d;
+  --c-forced: #9aa0ae;
+
+  --ok: #2ebd6b;
+  --warn: #f2b705;
+  --bad: #e5484d;
+  /* Estado como texto: mezclado hacia --text para llegar a 4.5:1 (también con la paleta daltónica). */
+  --status-mix: 75%;
+  --ok-text: color-mix(in oklab, var(--ok) var(--status-mix), var(--text));
+  --warn-text: color-mix(in oklab, var(--warn) var(--status-mix), var(--text));
+  --bad-text: color-mix(in oklab, var(--bad) var(--status-mix), var(--text));
+}
+
+/* Paleta daltónica (Okabe-Ito). */
+:root[data-cb='1'] {
+  --c-brilliant: #56b4e9;
+  --c-great: #0072b2;
+  --c-best: #009e73;
+  --c-excellent: #009e73;
+  --c-good: #6fa88f;
+  --c-inaccuracy: #f0e442;
+  --c-miss: #cc79a7;
+  --c-mistake: #e69f00;
+  --c-blunder: #d55e00;
+  --ok: #009e73;
+  --bad: #d55e00;
+}
+
+/* ---------- Aurora (oscuro, por defecto con el sistema en oscuro) ---------- */
+:root,
+:root[data-theme='aurora'] {
+  color-scheme: dark;
+  --bg: #070b18;
+  --bg-2: #0b1124;
+  --surface: rgba(20, 28, 56, 0.72);
+  --surface-solid: #121a35;
+  --surface-2: #1a2347;
+  --surface-3: #232e5a;
+  --border: rgba(150, 165, 255, 0.13);
+  --border-strong: rgba(150, 165, 255, 0.26);
+  --text: #eef1ff;
+  --text-2: #a9b2d8;
+  --text-3: #929bc8;
+  --accent: #7c5cff;
+  --accent-2: #22d3ee;
+  --accent-3: #34d399;
+  --on-accent: #ffffff;
+  --accent-soft: rgba(124, 92, 255, 0.16);
+  --grad: linear-gradient(135deg, #7c5cff 0%, #4f7dff 45%, #22d3ee 100%);
+  --grad-text: linear-gradient(120deg, #b6a4ff, #7fe6f7);
+  --glow-1: rgba(124, 92, 255, 0.35);
+  --glow-2: rgba(34, 211, 238, 0.22);
+  --glow-3: rgba(52, 211, 153, 0.14);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+  --shadow-pop: 0 24px 60px -20px rgba(10, 6, 40, 0.85);
+  --sq-light: #dbe3f6;
+  --sq-dark: #7385c0;
+  --hl-last: rgba(34, 211, 238, 0.38);
+  --hl-sel: rgba(124, 92, 255, 0.5);
+  --hl-dest: rgba(124, 92, 255, 0.55);
+  --eval-white: #eef1ff;
+  --eval-black: #1a2347;
+}
+
+/* ---------- Brasa (oscuro cálido) ---------- */
+:root[data-theme='brasa'] {
+  color-scheme: dark;
+  --bg: #0d0908;
+  --bg-2: #140e0c;
+  --surface: rgba(30, 21, 17, 0.76);
+  --surface-solid: #1b1310;
+  --surface-2: #251a16;
+  --surface-3: #31231d;
+  --border: rgba(255, 170, 120, 0.12);
+  --border-strong: rgba(255, 170, 120, 0.25);
+  --text: #f8eee7;
+  --text-2: #cdb6a8;
+  --text-3: #a8917f;
+  --accent: #ff5a1f;
+  --accent-2: #ffb020;
+  --accent-3: #ff3d6e;
+  --on-accent: #1a0d06;
+  --accent-soft: rgba(255, 90, 31, 0.15);
+  --grad: linear-gradient(135deg, #ff3d2e 0%, #ff7a1a 50%, #ffc233 100%);
+  --grad-text: linear-gradient(120deg, #ff8a4c, #ffd36b);
+  --glow-1: rgba(255, 74, 28, 0.32);
+  --glow-2: rgba(255, 176, 32, 0.18);
+  --glow-3: rgba(255, 61, 110, 0.12);
+  --shadow: 0 1px 0 rgba(255, 220, 200, 0.04) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.75);
+  --shadow-pop: 0 24px 60px -20px rgba(30, 8, 0, 0.85);
+  --sq-light: #ecd5b4;
+  --sq-dark: #a86f4a;
+  --hl-last: rgba(255, 176, 32, 0.42);
+  --hl-sel: rgba(255, 90, 31, 0.5);
+  --hl-dest: rgba(255, 90, 31, 0.55);
+  --eval-white: #f8eee7;
+  --eval-black: #251a16;
+}
+
+/* ---------- Claro vibrante ---------- */
+:root[data-theme='claro'] {
+  color-scheme: light;
+  --bg: #faf8f4;
+  --bg-2: #f3efe8;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-solid: #ffffff;
+  --surface-2: #f4f1ec;
+  --surface-3: #ebe6de;
+  --border: rgba(40, 28, 80, 0.09);
+  --border-strong: rgba(40, 28, 80, 0.18);
+  --text: #1d1930;
+  --text-2: #5a556e;
+  --text-3: #686380;
+  --status-mix: 50%;
+  --accent: #f4553f;
+  --accent-2: #0fa99b;
+  --accent-3: #7a5cfa;
+  --on-accent: #ffffff;
+  --accent-soft: rgba(244, 85, 63, 0.1);
+  --grad: linear-gradient(135deg, #ff5f6d 0%, #ff8a4c 55%, #ffb347 100%);
+  --grad-text: linear-gradient(120deg, #f4553f, #7a5cfa);
+  --glow-1: rgba(255, 107, 87, 0.18);
+  --glow-2: rgba(18, 181, 166, 0.14);
+  --glow-3: rgba(122, 92, 250, 0.12);
+  --shadow: 0 1px 2px rgba(40, 28, 80, 0.06), 0 12px 32px -16px rgba(40, 28, 80, 0.22);
+  --shadow-pop: 0 24px 60px -24px rgba(40, 28, 80, 0.35);
+  --sq-light: #eef1e4;
+  --sq-dark: #86ab92;
+  --hl-last: rgba(255, 179, 71, 0.5);
+  --hl-sel: rgba(244, 85, 63, 0.45);
+  --hl-dest: rgba(244, 85, 63, 0.5);
+  --eval-white: #ffffff;
+  --eval-black: #2a2540;
+}
+
+/* Tableros elegibles (independientes del tema). */
+:root[data-board='glacier'] { --sq-light: #dbe3f6; --sq-dark: #7385c0; }
+:root[data-board='walnut'] { --sq-light: #ecd5b4; --sq-dark: #a86f4a; }
+:root[data-board='mint'] { --sq-light: #eef1e4; --sq-dark: #86ab92; }
+:root[data-board='slate'] { --sq-light: #dee3ea; --sq-dark: #7d8fa6; }
+:root[data-board='plum'] { --sq-light: #ede4f0; --sq-dark: #9479a8; }
+:root[data-board='coral'] { --sq-light: #fbe8de; --sq-dark: #e08a76; }
+:root[data-board='night'] { --sq-light: #9aa6c8; --sq-dark: #3e4a75; }
+
+/* Movimiento reducido: por preferencia del sistema o elegido en Ajustes. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) {
+    --t-fast: 1ms;
+    --t-med: 1ms;
+    --t-slow: 1ms;
+  }
+}
+:root[data-motion='reduced'] {
+  --t-fast: 1ms;
+  --t-med: 1ms;
+  --t-slow: 1ms;
+}

@@ -64,14 +64,3 @@ flutter_launcher_icons:
   remove_alpha_ios: true
   adaptive_icon_background: "#3B3B98"
   adaptive_icon_foreground: assets/brand/foreground.png
-  web:
-    generate: true
-    image_path: assets/logo.png
-    background_color: "#3B3B98"
-    theme_color: "#3B3B98"
-  windows:
-    generate: true
-    image_path: assets/logo.png
-  macos:
-    generate: true
-    image_path: assets/logo.png

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es" data-theme="aurora">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>IraChess</title>
+    <meta name="description" content="Aprende de tus propias partidas: análisis con Stockfish, explicaciones claras, problemas y entrenamiento. Software libre (GPL-3.0)." />
+    <meta name="theme-color" content="#070b18" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      // Tema antes del primer pintado (evita un destello del tema equivocado).
+      try {
+        var th = localStorage.getItem('irachess.theme');
+        if (!th) th = matchMedia('(prefers-color-scheme: dark)').matches ? 'aurora' : 'claro';
+        document.documentElement.dataset.theme = th;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>IraChess necesita JavaScript.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
